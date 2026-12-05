@@ -36,7 +36,7 @@ Demo: **2 of 3 correct** — in line with the full-test accuracy of 0.8419, so t
 - `64-insider-trading-original-github.ipynb` — the full notebook: 33 code cells, 0 markdown cells, fully executed with stored outputs. EDA, leakage proofs, cleaning, feature engineering, time-based split, baselines, four classifiers, TimeSeriesSplit validation, confusion matrix, feature importance and the final 3-filing prediction demo.
 - `REPORT.md` — the full report: gap, innovation, methodology, dataset, results with tables and graphs, validation (including the honest-ceiling discussion), prediction demo, future plan, references, reproducibility.
 - `figures/` — 7 PNGs from the notebook's stored outputs.
-- `data/insider_filings_2026q3.csv` — the dataset the notebook reads: 137,513 insider filings from 25 countries, filed 13 August – 10 November 2026 (90 days). The notebook reads it from `data/` in this repo.
+- `data/insider_filings_2026q3.csv` — download the dataset from the Global Insider Trading Filings dataset (pandorlabs/global-insider-trading-filings) and place the file in `data/`; the notebook reads it from there.
 
 ## Figures
 
@@ -70,6 +70,6 @@ XGBoost feature importance — recent buying by the same issuer (`prior7_buys`, 
 
 ## How to run
 
-1. The dataset is already in this repo at `data/insider_filings_2026q3.csv` (50 MB).
+1. Download `insider_filings_2026q3.csv` (50 MB) from the Global Insider Trading Filings dataset (pandorlabs/global-insider-trading-filings) and place it in `data/` in this repo.
 2. Python 3 with pandas, NumPy, matplotlib, scikit-learn, XGBoost and LightGBM.
 3. Run all cells top to bottom. The quality-gate cell prints the test accuracy, ROC-AUC, CV scores and the verdict; the last cell prints the 3-filing prediction demo.
