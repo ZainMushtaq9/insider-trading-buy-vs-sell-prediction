@@ -46,7 +46,7 @@ All steps are in the notebook, in order, with no markdown cells and no comments 
 7. **Engineer features.** 22 features: 17 numeric and 5 categorical. Numeric: log shares, log price, log value, log value relative to its country, log holding, holding ratio, reporting lag in days, filing weekday, transaction weekday, filing month, prior-7-day filing count, prior-7-day buys, prior-7-day distinct insiders, prior-30-day filing count, and three insider-role flags. Categorical: country, filing origin, relationship, top title, top security. All cluster features use only earlier filings.
 8. **Split by time.** Train on filings before 2026-10-01 (40,986 rows, BUY share 0.4472); test on filings from 2026-10-01 onwards (31,930 rows, BUY share 0.5004). No shuffling.
 9. **Baselines.** Majority class (SELL, the train majority) and per-country majority on the test set.
-10. **Train.** Logistic Regression (L2, C=1.0, balanced), RandomForest (300 trees, depth 8), XGBoost (300 trees, max depth 5, learning rate 0.05, subsample 0.8, colsample_bytree 0.8, seed 42) and LightGBM (300 iterations, 31 leaves), each in a pipeline with median imputation, standard scaling for numeric features and one-hot encoding for categorical features, all fit on the training set only.
+10. **Train.** The final notebook trains XGBoost (300 trees, max depth 5, learning rate 0.05, subsample 0.8, colsample_bytree 0.8, seed 42) in a pipeline with median imputation, standard scaling for numeric features and one-hot encoding for categorical features, all fit on the training set only. Logistic Regression (L2, C=1.0, balanced), RandomForest (300 trees, depth 8) and LightGBM (300 iterations, 31 leaves) were trained in the model-selection run on the same time-based split; their scores are recorded in the notebook's selection table and in `results_summary.csv`, and are not retrained in the final notebook.
 11. **Validate.** 3-fold TimeSeriesSplit cross-validation (accuracy and ROC-AUC) on the training set for the best model.
 12. **Evaluate and demo.** Test accuracy, precision, recall, F1 and ROC-AUC for every model and baseline; confusion matrix; classification report; XGBoost feature importance; and a final check in which the best model predicts the first 3 test filings in chronological order, with the true direction printed next to each prediction.
 
@@ -115,6 +115,8 @@ Overall BUY share among BUY+SELL filings: 0.4741; majority class (SELL) share: 0
 
 Best model by test accuracy: **XGBoost**. It beats the majority baseline by 0.3423 accuracy points, the per-country majority baseline by 0.1359, Logistic Regression by 0.0319 and LightGBM by 0.0023. LightGBM has the highest training accuracy (0.9082) but the second-highest test accuracy, and its F1 (0.8496) is marginally above XGBoost's (0.8468) — XGBoost is selected on test accuracy and ROC-AUC, the two headline metrics. RandomForest has the highest recall (0.9381) but the lowest precision among the four classifiers (0.7550).
 
+Provenance note: the final notebook trains only XGBoost (plus the two baselines). The Logistic Regression, RandomForest and LightGBM rows come from the model-selection run on the same time-based split and are recorded in the notebook's selection table and in `results_summary.csv`.
+
 ### 7.2 Confusion matrix and per-class report (XGBoost, test set)
 
 |  | Predicted SELL | Predicted BUY |
@@ -171,7 +173,7 @@ The three cluster features (`prior7_buys`, `prior7_count`, `prior7_insiders`) to
 ### 7.5 Group means by direction (clean set)
 
 | Feature | SELL mean | BUY mean | Difference (BUY − SELL) |
-|---|---|---|---|
+|---|---|---|---|---|
 | log_price | 4.508 | 4.091 | −0.416 |
 | log_value | 12.802 | 12.182 | −0.620 |
 | log_shares | 8.811 | 9.141 | +0.330 |
