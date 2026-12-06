@@ -151,7 +151,6 @@ The model misses more sells than buys: 3,023 SELL filings are predicted as BUY (
 | source_DART (FSS) | 0.0188 |
 | country_JP | 0.0153 |
 | relationship_tenPercentOwner | 0.0148 |
-
 | is_director | 0.0146 |
 | holding_ratio | 0.0139 |
 | relationship_director | 0.0139 |
