@@ -151,6 +151,7 @@ The model misses more sells than buys: 3,023 SELL filings are predicted as BUY (
 | source_DART (FSS) | 0.0188 |
 | country_JP | 0.0153 |
 | relationship_tenPercentOwner | 0.0148 |
+
 | is_director | 0.0146 |
 | holding_ratio | 0.0139 |
 | relationship_director | 0.0139 |
@@ -173,7 +174,7 @@ The three cluster features (`prior7_buys`, `prior7_count`, `prior7_insiders`) to
 ### 7.5 Group means by direction (clean set)
 
 | Feature | SELL mean | BUY mean | Difference (BUY − SELL) |
-|---|---|---|---|---|
+|---|---|---|---|
 | log_price | 4.508 | 4.091 | −0.416 |
 | log_value | 12.802 | 12.182 | −0.620 |
 | log_shares | 8.811 | 9.141 | +0.330 |
