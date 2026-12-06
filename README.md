@@ -17,6 +17,8 @@ Predicting whether an insider filing is a purchase or a sale, from 137,513 filin
 
 Cross-validation (3-fold TimeSeriesSplit on the training set only): XGBoost CV accuracy 0.8689 (folds 0.8836, 0.8551, 0.8679), CV ROC-AUC 0.9511. The train–test gap is 0.0592 and the CV–test gap is 0.0270, so the verdict is **mild overfit**: the model trains above its test score, but the CV–test gap is small and the model still generalises to later filings. No model reached 90% honestly, so the best honest model (XGBoost) is retained and reported as-is.
 
+Provenance note: the final notebook trains only XGBoost (plus the two baselines). The Logistic Regression, RandomForest and LightGBM rows in the table above come from the model-selection run on the same time-based split and are recorded in the notebook's selection table and in `results_summary.csv`; they were not retrained in the final notebook.
+
 Two fields that look like perfect predictors were proven to leak the target and were excluded before modelling: `acquired_disposed` (A → 99.8% BUY, D → 100% SELL) and `transaction_code` (US code P is BUY-only, S is SELL-only, and several country codes are single-direction). The new features are reporting lag (days between transaction and filing) and 7/30-day cluster features built only from filings published earlier than the current filing, so no future information leaks in. The strongest single feature is `prior7_buys` (importance 0.1419): recent buying by the same issuer predicts more buying.
 
 ## Final prediction demo
@@ -34,9 +36,13 @@ Demo: **2 of 3 correct** — in line with the full-test accuracy of 0.8419, so t
 ## What is in this repo
 
 - `64-insider-trading-original-github.ipynb` — the full notebook: 33 code cells, 0 markdown cells, fully executed with stored outputs. EDA, leakage proofs, cleaning, feature engineering, time-based split, baselines, four classifiers, TimeSeriesSplit validation, confusion matrix, feature importance and the final 3-filing prediction demo.
+- `results_summary.csv` — per-model train accuracy, CV accuracy, CV ROC-AUC, test accuracy, precision, recall, F1 and ROC-AUC for the two baselines and all four classifiers.
 - `REPORT.md` — the full report: gap, innovation, methodology, dataset, results with tables and graphs, validation (including the honest-ceiling discussion), prediction demo, future plan, references, reproducibility.
 - `figures/` — 7 PNGs from the notebook's stored outputs.
-- `data/insider_filings_2026q3.csv` — download the dataset from the Global Insider Trading Filings dataset (pandorlabs/global-insider-trading-filings) and place the file in `data/`; the notebook reads it from there.
+
+## Data — not in this repo
+
+The dataset file stays OUT of the repo: `insider_filings_2026q3.csv` is 50 MB, over the 25 MB web-upload cap for a single file. Download it from the Global Insider Trading Filings dataset (pandorlabs/global-insider-trading-filings) and place it in `data/` beside the notebook. The notebook reads it from `data/` in this repo, with a fallback that searches the standard input mount for the same filename.
 
 ## Figures
 
@@ -70,6 +76,6 @@ XGBoost feature importance — recent buying by the same issuer (`prior7_buys`, 
 
 ## How to run
 
-1. Download `insider_filings_2026q3.csv` (50 MB) from the Global Insider Trading Filings dataset (pandorlabs/global-insider-trading-filings) and place it in `data/` in this repo.
+1. Download the dataset (`insider_filings_2026q3.csv`, 137,513 filings, 29 columns) from the Global Insider Trading Filings dataset and place it in `data/` beside the notebook.
 2. Python 3 with pandas, NumPy, matplotlib, scikit-learn, XGBoost and LightGBM.
 3. Run all cells top to bottom. The quality-gate cell prints the test accuracy, ROC-AUC, CV scores and the verdict; the last cell prints the 3-filing prediction demo.
