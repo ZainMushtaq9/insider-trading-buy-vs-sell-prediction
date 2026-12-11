@@ -1,0 +1,8 @@
+model,provenance,train_accuracy,cv_accuracy,cv_roc_auc,test_accuracy,test_macro_f1,test_precision,test_recall,test_f1,test_roc_auc,wilson95_low,wilson95_high,validation_macro_f1,selected_by_validation
+Majority class baseline,"final notebook 64-final.ipynb, corrected strictly-earlier features, computed in-notebook",,,,0.4996,0.3332,0.0,0.0,0.0,0.5,0.4941,0.5051,,
+Per-country majority baseline,"final notebook 64-final.ipynb, corrected strictly-earlier features, computed in-notebook",,,,0.706,0.7046,0.6818,0.7732,0.7246,0.7484,0.7009,0.7109,,
+"XGBoost (300 trees, max_depth=5, lr=0.05, subsample=0.8)","final notebook 64-final.ipynb, corrected strictly-earlier features, computed in-notebook",0.8779,0.8177,0.9154,0.7919,0.7915,0.7675,0.838,0.8012,0.8983,0.7874,0.7963,0.8051,no
+"Logistic Regression (L2, C=1.0, class_weight=balanced)","final notebook 64-final.ipynb, corrected strictly-earlier features, computed in-notebook",0.806,0.7819,0.8765,0.7606,0.7565,0.707,0.8908,0.7883,0.867,0.7559,0.7653,0.7723,no
+"RandomForest (300 trees, max_depth=8, class_weight=balanced_subsample)","final notebook 64-final.ipynb, corrected strictly-earlier features, computed in-notebook",0.8133,0.7771,0.8805,0.7525,0.743,0.6827,0.9442,0.7924,0.8667,0.7478,0.7572,0.7738,no
+"LightGBM (300 iters, num_leaves=31, lr=0.05, class_weight=balanced)","final notebook 64-final.ipynb, corrected strictly-earlier features, computed in-notebook",0.8923,0.8159,0.9133,0.7935,0.7917,0.7471,0.888,0.8115,0.8998,0.7891,0.798,0.8034,no
+"LightGBM regularised (300 iters, 15 leaves, subsample 0.8, colsample 0.8)","Phase 12 validation-redesign arm, trained on fit+validation (fit before 25 Aug 2026 plus 1-23 Sep 2026), computed in-notebook",,,,0.7882,0.7855,,,,,,,0.8053,yes
