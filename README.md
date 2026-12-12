@@ -79,3 +79,9 @@ XGBoost feature importance — recent buying by the same issuer (`prior7_buys`, 
 1. Download the dataset (`insider_filings_2026q3.csv`, 137,513 filings, 29 columns) from the Global Insider Trading Filings dataset and place it in `data/` beside the notebook.
 2. Python 3 with pandas, NumPy, matplotlib, scikit-learn, XGBoost and LightGBM.
 3. Run all cells top to bottom. The quality-gate cell prints the test accuracy, ROC-AUC, CV scores and the verdict; the last cell prints the 3-filing prediction demo.
+
+---
+
+**Author:** Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist, Multan, Pakistan
+
+**Portfolio:** [zainmushtaq9.github.io](https://zainmushtaq9.github.io/) · **Project page:** [Insider Trading Buy Vs Sell Prediction](https://zainmushtaq9.github.io/projects/insider-trading-buy-vs-sell-prediction.html) · **LinkedIn:** [Muhammad Zain Mushtaq](https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2)
